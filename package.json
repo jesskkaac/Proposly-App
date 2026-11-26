@@ -1,0 +1,55 @@
+{
+  "name": "proposly",
+  "private": true,
+  "version": "0.3.18",
+  "description": "Proposly — propostas comerciais, offline e com identidade própria.",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "desktop:dev": "npm run build && electron .",
+    "desktop": "electron .",
+    "dist:win": "npm run build && electron-builder --win portable",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/montserrat": "^5.3.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "electron": "^45.3.1",
+    "electron-builder": "^26.0.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.0.0"
+  },
+  "build": {
+    "appId": "com.proposly.desktop",
+    "productName": "Proposly",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "electron/icon.ico"
+    }
+  }
+}
